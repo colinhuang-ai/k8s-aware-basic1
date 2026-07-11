@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocLayout from '../../layouts/DocLayout.astro';
+
+export async function getStaticPaths() {
+  const solutions = (await getCollection('solutions')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return solutions.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, solutions, index: i },
+  }));
+}
+
+const { entry, solutions, index } = Astro.props;
+const { Content } = await render(entry);
+
+const items = solutions.map((s) => ({
+  id: s.id,
+  title: s.data.title,
+  label: s.data.session ? `Session ${s.data.session}` : undefined,
+}));
+
+const prevEntry = index > 0 ? solutions[index - 1] : null;
+const nextEntry = index < solutions.length - 1 ? solutions[index + 1] : null;
+const prev = prevEntry ? { href: `/bai-giai/${prevEntry.id}`, title: prevEntry.data.title } : null;
+const next = nextEntry ? { href: `/bai-giai/${nextEntry.id}`, title: nextEntry.data.title } : null;
+---
+
+<DocLayout
+  title={entry.data.title}
+  summary={entry.data.summary}
+  basePath="/bai-giai"
+  currentId={entry.id}
+  sidebarHeading="Bài giải"
+  items={items}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</DocLayout>

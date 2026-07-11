@@ -1,0 +1,62 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface SideItem {
+  id: string;
+  title: string;
+  label?: string;
+}
+interface Props {
+  title: string;
+  description?: string;
+  duration?: string;
+  summary?: string;
+  basePath: string; // e.g. "/noi-dung"
+  currentId: string;
+  sidebarHeading: string;
+  items: SideItem[];
+  prev?: { href: string; title: string } | null;
+  next?: { href: string; title: string } | null;
+}
+const {
+  title, description, duration, summary,
+  basePath, currentId, sidebarHeading, items, prev, next,
+} = Astro.props;
+---
+
+<BaseLayout title={`${title} · K8s & CI/CD Ebook`} description={description ?? summary}>
+  <div class="container page">
+    <div class="with-sidebar">
+      <aside class="sidebar">
+        <h3>{sidebarHeading}</h3>
+        {items.map((it, i) => (
+          <a
+            href={`${basePath}/${it.id}`}
+            class:list={['side-item', { active: it.id === currentId }]}
+          >
+            {it.title}
+            {it.label && <small>{it.label}</small>}
+          </a>
+        ))}
+      </aside>
+
+      <article class="prose">
+        <h1>{title}</h1>
+        <div class="lesson-meta">
+          {duration && <span class="pill">{duration}</span>}
+          {summary && <span>{summary}</span>}
+        </div>
+        <slot />
+
+        <nav class="pager">
+          {prev ? (
+            <a href={prev.href}><span class="dir">← Trước</span>{prev.title}</a>
+          ) : <span />}
+          {next ? (
+            <a href={next.href} style="text-align:right"><span class="dir">Tiếp →</span>{next.title}</a>
+          ) : <span />}
+        </nav>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

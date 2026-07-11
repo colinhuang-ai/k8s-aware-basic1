@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const lessons = (await getCollection('lessons')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title="Kubernetes & CI/CD Ebook">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">WORKSHOP · 8 GIỜ · 5 SESSION</p>
+      <h1>Introduction to Kubernetes &amp; CI/CD</h1>
+      <p>
+        Ebook chi tiết theo syllabus 8 giờ — từ kiến trúc K8s, Minikube, RBAC đến
+        EKS/ECS, Cloud Build và pipeline GitHooks → Jenkins. Mỗi bài thiên về
+        <strong>“tại sao”</strong>, không chỉ “làm thế nào”.
+      </p>
+      <a class="cta" href="/noi-dung">Bắt đầu học →</a>
+    </div>
+  </section>
+
+  <div class="container page">
+    <h2 style="color:var(--navy);font-size:26px;margin-top:0;">Nội dung khóa học</h2>
+    <div class="grid">
+      {lessons.map((l) => (
+        <div class="card">
+          <a href={`/noi-dung/${l.id}`}>
+            <span class="num">SESSION {l.data.session}{l.data.duration ? ` · ${l.data.duration}` : ''}</span>
+            <h3>{l.data.title}</h3>
+            <p>{l.data.summary}</p>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

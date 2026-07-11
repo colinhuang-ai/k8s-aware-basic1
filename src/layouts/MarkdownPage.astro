@@ -1,0 +1,17 @@
+---
+import BaseLayout from './BaseLayout.astro';
+// Layout dùng cho các trang viết bằng Markdown (vd: Reference).
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={`${frontmatter.title} · K8s & CI/CD Ebook`} description={frontmatter.description}>
+  <div class="container page">
+    <article class="prose">
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.description && (
+        <div class="lesson-meta"><span>{frontmatter.description}</span></div>
+      )}
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

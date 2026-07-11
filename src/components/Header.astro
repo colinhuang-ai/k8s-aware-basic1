@@ -1,0 +1,27 @@
+---
+const path = Astro.url.pathname;
+const isActive = (prefix: string) =>
+  prefix === '/' ? path === '/' : path.startsWith(prefix);
+
+const links = [
+  { href: '/noi-dung', label: 'Nội dung' },
+  { href: '/bai-giai', label: 'Bài giải' },
+  { href: '/reference', label: 'Reference' },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark">K8s</span>
+      <span class="brand-text">& CI/CD Ebook</span>
+    </a>
+    <nav class="nav">
+      {links.map((l) => (
+        <a href={l.href} class:list={['nav-link', { active: isActive(l.href) }]}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

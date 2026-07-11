@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const lessons = (await getCollection('lessons')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title="Nội dung · K8s & CI/CD Ebook">
+  <div class="container page">
+    <h1 style="color:var(--navy);">Nội dung</h1>
+    <p style="color:var(--slate);max-width:720px;">
+      Các bài học lý thuyết theo đúng 5 session của syllabus. Nhấn vào từng bài để đọc chi tiết.
+    </p>
+    <div class="grid" style="margin-top:24px;">
+      {lessons.map((l) => (
+        <div class="card">
+          <a href={`/noi-dung/${l.id}`}>
+            <span class="num">SESSION {l.data.session}{l.data.duration ? ` · ${l.data.duration}` : ''}</span>
+            <h3>{l.data.title}</h3>
+            <p>{l.data.summary}</p>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

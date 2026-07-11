@@ -1,0 +1,192 @@
+:root {
+  --navy: #0f2a43;
+  --navy-2: #16344f;
+  --blue: #16608a;
+  --teal: #129c9c;
+  --mint: #34d1bf;
+  --ink: #1b2733;
+  --slate: #5b6b7a;
+  --line: #e3e9ef;
+  --cloud: #f4f7fa;
+  --white: #ffffff;
+  --maxw: 1180px;
+  --radius: 12px;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--navy);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; color: #fff; }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--mint);
+  letter-spacing: 0.5px;
+}
+.brand-text { font-weight: 600; font-size: 15px; color: #cfe0ec; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-link {
+  color: #cfe0ec;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link:hover { background: var(--navy-2); color: #fff; text-decoration: none; }
+.nav-link.active { background: var(--teal); color: #fff; }
+
+/* ---------- Layout ---------- */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.page { padding: 40px 0 80px; }
+
+.with-sidebar {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.sidebar {
+  position: sticky;
+  top: 86px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: var(--cloud);
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+}
+.sidebar h3 {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--slate);
+}
+.side-item { display: block; padding: 8px 10px; border-radius: 8px; color: var(--ink); font-size: 15px; }
+.side-item:hover { background: #e7eef5; text-decoration: none; }
+.side-item.active { background: var(--blue); color: #fff; font-weight: 600; }
+.side-item small { display: block; color: var(--slate); font-size: 12px; }
+.side-item.active small { color: #cfe0ec; }
+
+/* ---------- Prose ---------- */
+.prose { max-width: 780px; }
+.prose h1 { font-size: 34px; line-height: 1.2; color: var(--navy); margin: 0 0 8px; }
+.prose h2 {
+  font-size: 25px;
+  color: var(--navy);
+  margin: 40px 0 12px;
+  padding-top: 8px;
+}
+.prose h3 { font-size: 20px; color: var(--navy-2); margin: 28px 0 8px; }
+.prose p { margin: 14px 0; }
+.prose ul, .prose ol { margin: 14px 0; padding-left: 26px; }
+.prose li { margin: 6px 0; }
+.prose img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 20px 0; background: #fff; }
+.prose figure { margin: 22px 0; text-align: center; }
+.prose figcaption { color: var(--slate); font-size: 13px; margin-top: 6px; }
+.prose blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  background: #eef6f6;
+  border-radius: 10px;
+  color: #14504f;
+}
+.prose blockquote p { margin: 6px 0; }
+.prose code {
+  font-family: var(--mono);
+  background: #eef2f6;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+.prose pre {
+  padding: 16px 18px;
+  border-radius: 10px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 18px 0;
+}
+.prose pre code { background: transparent; padding: 0; font-size: 14px; }
+.prose table { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 15px; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+.prose th { background: var(--cloud); }
+.prose a { font-weight: 600; }
+
+.lesson-meta {
+  display: inline-flex; gap: 10px; align-items: center;
+  color: var(--slate); font-size: 14px; margin-bottom: 18px;
+}
+.pill {
+  background: var(--teal); color: #fff; font-weight: 700;
+  padding: 2px 10px; border-radius: 999px; font-size: 12px;
+}
+
+/* prev / next */
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 20px; }
+.pager a { max-width: 48%; }
+.pager .dir { display: block; font-size: 12px; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---------- Cards / index ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; background: #fff; transition: box-shadow 0.15s, transform 0.15s;
+}
+.card:hover { box-shadow: 0 10px 30px rgba(15, 42, 67, 0.1); transform: translateY(-2px); }
+.card a { text-decoration: none; }
+.card .num { font-weight: 800; color: var(--teal); font-size: 13px; letter-spacing: 1px; }
+.card h3 { margin: 6px 0 8px; color: var(--navy); font-size: 19px; }
+.card p { margin: 0; color: var(--slate); font-size: 14.5px; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--navy); color: #fff; padding: 70px 0 60px; }
+.hero .eyebrow { color: var(--mint); font-weight: 700; letter-spacing: 3px; font-size: 14px; }
+.hero h1 { font-size: 46px; line-height: 1.12; margin: 12px 0 16px; max-width: 760px; }
+.hero p { font-size: 19px; color: #cfe0ec; max-width: 680px; }
+.hero .cta { display: inline-block; margin-top: 26px; background: var(--teal); color: #fff; font-weight: 700; padding: 13px 26px; border-radius: 10px; }
+.hero .cta:hover { background: var(--mint); color: var(--navy); text-decoration: none; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); color: var(--slate); font-size: 14px; padding: 28px 0; }
+
+@media (max-width: 880px) {
+  .with-sidebar { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; }
+  .hero h1 { font-size: 34px; }
+}

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const solutions = (await getCollection('solutions')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title="Bài giải · K8s & CI/CD Ebook">
+  <div class="container page">
+    <h1 style="color:var(--navy);">Bài giải</h1>
+    <p style="color:var(--slate);max-width:720px;">
+      Lời giải chi tiết cho các bài lab — kèm giải thích tại sao làm như vậy. Nên tự làm trước khi xem.
+    </p>
+    <div class="grid" style="margin-top:24px;">
+      {solutions.map((s) => (
+        <div class="card">
+          <a href={`/bai-giai/${s.id}`}>
+            <span class="num">{s.data.session ? `SESSION ${s.data.session}` : 'LAB'}</span>
+            <h3>{s.data.title}</h3>
+            <p>{s.data.summary}</p>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

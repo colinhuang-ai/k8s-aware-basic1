@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocLayout from '../../layouts/DocLayout.astro';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return lessons.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, lessons, index: i },
+  }));
+}
+
+const { entry, lessons, index } = Astro.props;
+const { Content } = await render(entry);
+
+const items = lessons.map((l) => ({
+  id: l.id,
+  title: l.data.title,
+  label: `Session ${l.data.session}${l.data.duration ? ` · ${l.data.duration}` : ''}`,
+}));
+
+const prevEntry = index > 0 ? lessons[index - 1] : null;
+const nextEntry = index < lessons.length - 1 ? lessons[index + 1] : null;
+const prev = prevEntry ? { href: `/noi-dung/${prevEntry.id}`, title: prevEntry.data.title } : null;
+const next = nextEntry ? { href: `/noi-dung/${nextEntry.id}`, title: nextEntry.data.title } : null;
+---
+
+<DocLayout
+  title={entry.data.title}
+  duration={entry.data.duration}
+  summary={entry.data.summary}
+  basePath="/noi-dung"
+  currentId={entry.id}
+  sidebarHeading="Nội dung"
+  items={items}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</DocLayout>
