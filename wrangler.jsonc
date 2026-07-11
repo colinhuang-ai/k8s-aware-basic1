@@ -2,7 +2,7 @@
   // Cấu hình deploy lên Cloudflare Workers (static assets).
   // Nếu dùng Cloudflare Pages qua Git thì KHÔNG cần file này.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "k8s-cicd-ebook",
+  "name": "k8s-aware-basic1",
   "compatibility_date": "2025-04-01",
   "assets": {
     "directory": "./dist"
